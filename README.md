@@ -47,5 +47,4 @@ screenshots/ – Proof of deployment and output
 The cluster ran successfully with 2 NGINX pods inside the dev-task5 namespace.
 The NodePort service exposed the app externally, and the NGINX welcome page was accessible through Minikube’s generated URL.
 
-yaml
-Copy code
+
