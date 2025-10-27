@@ -1,70 +1,51 @@
 # TASK 5 – Kubernetes with Minikube
 
-This task demonstrates deploying a simple **NGINX web application** on a **local Kubernetes cluster** using **Minikube** and **kubectl**.  
-It includes a Namespace, Deployment, and NodePort Service — showing how to run, verify, scale, and access an app inside Kubernetes.
+This project was part of my DevOps internship. The goal was to set up a local Kubernetes cluster using **Minikube** and deploy a simple **NGINX web application** inside it. The app was exposed using a **NodePort service**, making it accessible through the browser via Minikube’s URL.
 
 ---
 
-## 📦 Files Included
-
-| File | Purpose |
-|------|----------|
-| `namespace.yaml` | Creates an isolated namespace `dev-task5` |
-| `deployment.yaml` | Deploys 2 replicas of an NGINX container |
-| `service.yaml` | Exposes the app via a NodePort service |
-| `start.ps1` *(optional)* | PowerShell script to automate setup |
-| `/screenshots/` | Proof of working setup (pods, service, browser view) |
+## ⚙️ What I Used
+- **Docker Desktop** (with WSL2 engine)
+- **Minikube**
+- **kubectl**
+- **PowerShell**
 
 ---
 
-## ⚙️ Prerequisites
-
-- Windows 10 or 11  
-- **Docker Desktop** (running with WSL 2 engine)  
-- **Minikube**  
-- **kubectl** command-line tool  
-- PowerShell 7 or newer  
-
----
-
-## 🚀 Steps to Run
-
-1. **Start Docker Desktop** → make sure it shows “Running”.  
-2. **Start Minikube**:
+## 🚀 Steps Performed
+1. Started Docker Desktop and Minikube:
    ```powershell
    minikube start --driver=docker --cpus=2 --memory=3500
-Apply all YAMLs:
+Applied the Kubernetes manifests:
 
 powershell
 Copy code
 kubectl apply -f namespace.yaml
 kubectl -n dev-task5 apply -f deployment.yaml
 kubectl -n dev-task5 apply -f service.yaml
-Verify deployment:
+Verified resources:
 
 powershell
 Copy code
 kubectl -n dev-task5 get pods
 kubectl -n dev-task5 get svc
-Access the app:
+Accessed the NGINX page using:
 
 powershell
 Copy code
 minikube service hello-svc -n dev-task5 --url
-→ Copy the printed URL into your browser.
-You should see the NGINX Welcome Page.
+📁 Files Included
+namespace.yaml – Creates namespace dev-task5
 
-🔍 Verification Commands
-powershell
+deployment.yaml – Deploys 2 NGINX pods
+
+service.yaml – Exposes app on NodePort 30080
+
+screenshots/ – Proof of deployment and output
+
+✅ Result
+The cluster ran successfully with 2 NGINX pods inside the dev-task5 namespace.
+The NodePort service exposed the app externally, and the NGINX welcome page was accessible through Minikube’s generated URL.
+
+yaml
 Copy code
-# Check detailed status
-kubectl -n dev-task5 describe deploy/hello-deploy
-kubectl -n dev-task5 logs deploy/hello-deploy -c nginx --tail=50
-
-# Scale replicas
-kubectl -n dev-task5 scale deploy/hello-deploy --replicas=4
-
-# Cleanup
-kubectl delete ns dev-task5
-minikube stop
-minikube delete
